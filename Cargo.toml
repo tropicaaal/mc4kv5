@@ -1,0 +1,21 @@
+[package]
+name = "mc4kv5"
+version = "0.1.0"
+edition = "2024"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+
+# These fields configure default behavior for uploads with `cargo v5`.
+[package.metadata.v5]
+upload-strategy = "differential"
+slot = 1
+icon = "cool-x"
+compress = true
+
+[dependencies]
+bytemuck = "1.25.0"
+vexide = { version = "0.8.0", features = ["full", "default-sdk"] }
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
